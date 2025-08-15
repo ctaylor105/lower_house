@@ -1,0 +1,31 @@
+# pyproject.toml
+
+[build-system]
+requires      = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lower_house"
+version = "1.0.0"
+authors = [
+    {name = "Chris Taylor", email = "c.taylor@ci-eng.co.uk"},
+]
+description = "Various common helper tools"
+readme = "README.md"
+requires-python = ">=3.10"
+keywords = ["common", "helper"]
+license = {text = 'LICENSE.txt'}
+
+classifiers = [
+    "Programming Language :: Python :: 3",
+]
+dependencies = [
+    "numpy",
+    "psutil"
+]
+
+[project.urls]
+Homepage = "https://github.com/ctaylor105/lower_house"
+
+[tool.setuptools.packages.find]
+where = ["src"]
