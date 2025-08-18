@@ -25,7 +25,7 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/ctaylor105/lower_house"
+Homepage = "https://github.com/ctaylor105/lowerhouse"
 
 [tool.setuptools.packages.find]
 where = ["src"]
