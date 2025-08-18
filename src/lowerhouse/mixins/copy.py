@@ -2,6 +2,14 @@ import copy
 
 
 class Copyable:
+    """
+    Copyable mixin class to manage nested object references, specifically those with nested references to a parent
+    object.
+
+    Parent objects will be copied, but references
+
+    Adds pre copy and post copy methods to be inherited
+    """
 
     @staticmethod
     def empty_copy(obj):
@@ -15,7 +23,7 @@ class Copyable:
     @staticmethod
     def pre_copy(obj_dict: dict, method: int):
         """
-        Pre-copy hook to modify expr_dict as required before copy takes place
+        Pre-copy hook to modify obj_dict as required before copy takes place
         :param obj_dict: obj.__dict__
         :param method: 0 - copy, 1 - deepcopy
         :return: modified obj.__dict__ copy
@@ -26,7 +34,7 @@ class Copyable:
     def post_copy(obj, method: int):  # pragma: no cover
         """
         Post-copy hook to modify expr as required before returning object
-        :param obj: expression object
+        :param obj: copied object
         :param method: 0 - copy, 1 - deepcopy
         :return: modified object
         """
@@ -34,14 +42,14 @@ class Copyable:
 
     def _copy(self, method: int, memodict: dict = None):
         """
-        Creates a copy of the expression according to copy or deepcopy method
+        Creates a copy of the object according to copy or deepcopy method
         :param method: 0 - copy, 1 - deepcopy
-        :return: Copy of expression
+        :return: Copy of object
         """
         if memodict is None:
             memodict = {}
 
-        # Copy expression __dict__
+        # Copy object __dict__
         obj_dict = self.__dict__.copy()
 
         # Create new object (using empty copy)

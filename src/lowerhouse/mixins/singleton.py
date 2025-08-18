@@ -51,7 +51,7 @@ class _Cached(ExtMeta):
     New instances that are not an instance of cls will be returned before initialisation.  In this case it is assumed
     that the objects __new__ method returns a different object class that has already been initialised.
 
-    To be used as the metaclass of any class that should return a Singleton for a given set of values,
+    To be used as the metaclass of any class that should return a Singleton for a given set of arguments,
 
     i.e. Number(1) -> One()
     """

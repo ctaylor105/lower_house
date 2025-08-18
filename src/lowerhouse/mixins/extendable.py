@@ -46,6 +46,10 @@ def _get_arg_spec_dict(extension: type) -> OrderedDict:
 
 
 class Extension:
+    """
+    Optionally an extension may inherit from the Extension class which provides hooks that are called during the
+    installation or removal of the extension
+    """
 
     @staticmethod
     def add_hook(parent, ext: Type[Extension]):
