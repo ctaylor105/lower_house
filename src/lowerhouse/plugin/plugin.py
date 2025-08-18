@@ -8,7 +8,7 @@ from importlib.abc import MetaPathFinder, Loader
 from pathlib import Path
 from typing import Type, Sequence
 
-from src.lower_house.helpers.file_helpers import find
+from src.lowerhouse.helpers.file_helpers import find
 
 logger = logging.getLogger(__name__)
 _plugins: dict[Type[PluginContainer], dict] = {}

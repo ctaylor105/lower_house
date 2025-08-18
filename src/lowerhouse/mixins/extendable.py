@@ -6,10 +6,10 @@ from abc import ABCMeta
 from types import FunctionType
 from typing import Union, Iterable, Any, overload, OrderedDict, Type
 
-from src.lower_house.helpers.cache_decorators import cache_ojb_attr
-from src.lower_house.helpers.iterable import get_list
-from src.lower_house.collections.sets import  OrderedSet
-from src.lower_house.helpers.dictionary import intersect, subtract
+from src.lowerhouse.helpers.cache_decorators import cache_ojb_attr
+from src.lowerhouse.helpers.iterable import get_list
+from src.lowerhouse.collections.sets import  OrderedSet
+from src.lowerhouse.helpers.dictionary import intersect, subtract
 
 
 def set_cls_arg_spec(cls: type):
