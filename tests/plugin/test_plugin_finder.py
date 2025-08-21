@@ -1,16 +1,16 @@
 import sys
 
-from lowerhouse.plugin.plugin_container import PluginContainer, find_plugins
-find_plugins(['plugin'])
-import tests.plugin.plugin
+from lowerhouse.plugin.plugin_container import PluginContainer
 
 
 class TestFindPlugins:
 
     def test_plugin_module_import(self):
-        assert 'plugin.example_plugin' in sys.modules
+        import plugin_finder.plugin_finder
+        assert 'plugin_finder.plugin.example_plugin' in sys.modules
+        sys.meta_path.pop(0)
 
     def test_load_plugin(self):
-        from plugin.example_plugin import ExamplePlugin
+        from plugin_finder.plugin.example_plugin import ExamplePlugin
         plugin = PluginContainer(object())
         assert isinstance(plugin, ExamplePlugin)

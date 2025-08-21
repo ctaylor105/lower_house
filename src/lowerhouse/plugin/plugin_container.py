@@ -134,7 +134,8 @@ class PluginFinder(MetaPathFinder):
                     continue
 
                 # Get the relative path from root_dir to module file
-                parts = module.relative_to(cls.root_dir).parts
+                parts = [cls.root_dir.name]
+                parts.extend(module.relative_to(cls.root_dir).parts)
 
                 # Ignore __init__.py modules
                 if parts[-1] == '__init__.py':

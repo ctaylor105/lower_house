@@ -1,0 +1,2 @@
+class ExampleObject(object):
+    pass
