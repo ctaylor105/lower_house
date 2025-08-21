@@ -7,6 +7,7 @@ from pathlib import Path
 
 
 def find(path: str | Path, prefix='', contains=None, suffix='', ext=None, exact=False, recursive=False, is_dir=False):
+    # Todo: expand to search for short paths and segments of paths
     if isinstance(path, str):
         path = Path(path)
     if ext is not None and not ext[0] == '.':
@@ -49,15 +50,17 @@ def match_parent_dir(obj, directory: str):
             return parent
 
 
-def get_file_path(parent_path: str, short_path: str, steps: int = 0):
+def get_file_path(start_path: str, short_path: str, steps: int = 0):
     """
     Gets the absolute file path for the short_path n steps back from the parent_path
 
-    :param parent_path: Starting location
-    :param short_path: Path to new folder starting n steps back from parent_path
-    :param steps: number of steps back from parent_path
+    :param start_path: Starting location
+    :param short_path: Path to child folder starting n steps back from start_path
+    :param steps: number of steps back from start_path
     :return:
     """
+    # Todo: incorporate search functionality
+    parent_path = start_path
     for step in range(steps):
         parent_path = os.path.dirname(parent_path)
     return parent_path + short_path
