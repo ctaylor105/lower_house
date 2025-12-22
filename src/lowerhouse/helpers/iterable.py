@@ -51,7 +51,7 @@ def get_tuple(obj) -> Iterable:
 
 def get_list(obj) -> Iterable:
     if not isinstance(obj, Iterable):
-        obj = list(obj)
+        obj = [obj, ]
     if not isinstance(obj, list):
         obj = list(obj)
     return obj
