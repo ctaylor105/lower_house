@@ -1,4 +1,4 @@
-from math import sin, cos, radians, ceil
+from math import sin, cos, radians, degrees, floor
 
 N = int | float
 
@@ -57,13 +57,13 @@ def variable_radius_ellipse_to_cartesian_components(angle: N, a_pos: N, a_neg: N
     :return: tuple of x, y components
     """
 
-    # Get quadrant
-    if angle == 0:
-        quadrant = 0
-    else:
-        quadrant = ceil(angle / 90)
+    # Get quadrant: 0 = [0, 90), 1 = [90, 180), 2 = [180, 270), 3 = [270, 360). Worked out in degrees whatever the
+    # input units; % 4 handles negative angles and angles of 360 or more. On the axes either neighbouring radius
+    # gives the same point, because the other component is zero.
+    angle_deg = angle if deg else degrees(angle)
+    quadrant = floor(angle_deg / 90) % 4
 
-    # Define quadrant array
+    # Radii for each quadrant
     a = (a_pos, a_neg, a_neg, a_pos)[quadrant]
     b = (b_pos, b_pos, b_neg, b_neg)[quadrant]
 
