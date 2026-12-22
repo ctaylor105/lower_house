@@ -44,7 +44,7 @@ venv/bin/python -m build                                       # dist/lowerhouse
 | `plugin` | Plugin containers (a plugin class registered per object type) and import-time plugin discovery | `PluginContainer`, `register`, `PluginFinder`, `PluginImportError`, `PluginCache` |
 | `helpers` | File search and paths, dict and iterable helpers, decorators | `find`, `get_cls_parent_path`, `match_parent_dir`, `get_csv_data`, `decorate_methods` |
 | `collections` | Dicts and sets with custom hashing, weak lists | `CustomHashDict`, `CustomHashSet`, `OrderedSet`, `WeakList` |
-| `mixins` | Copying, singletons, extendable classes | `Copyable`, `Singleton`, `Cached`, `Extendable` |
+| `mixins` | Copying, singletons, one instance per key, extendable classes | `Copyable`, `Singleton`, `Cached`, `KeyedCache`, `Extendable` |
 | `maths` | Rounding, ellipse geometry, graphs | `sigfig`, `variable_radius_ellipse_to_cartesian_components`, `Graph` |
 | `logging` | Memory use monitor | `MemoryMonitor` |
 

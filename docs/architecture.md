@@ -29,7 +29,7 @@ A flat set of independent helper packages. None imports from the projects that u
 | `helpers/dictionary.py`, `iterable.py`, `text_helpers.py` | Dict set-operations, iterable conversions, placeholder text | `intersect`, `difference`, `extend`, `get_tuple`, `replace_placeholder` |
 | `helpers/batch_decorators.py`, `cache_decorators.py` | Decorate every method of a class; cache an object attribute | `decorate_methods`, `class_decorator`, `cache_ojb_attr` |
 | `collections/` | Custom-hash dict and sets, ordered set, weak list | `CustomHashDict`, `CustomHashSet`, `WeakCustomHashSet`, `OrderedSet`, `WeakList` |
-| `mixins/` | Copying, singletons and cached instances, extendable classes | `Copyable`, `Singleton`, `Cached`, `Extendable`, `Extension` |
+| `mixins/` | Copying, singletons and cached instances, one instance per key within an owner, extendable classes | `Copyable`, `Singleton`, `Cached`, `KeyedCache`, `Keyed`, `Extendable`, `Extension` |
 | `maths/` | Significant-figure rounding, ellipse geometry, graphs | `sigfig`, `variable_radius_ellipse_to_cartesian_components`, `Graph` |
 | `logging/memory_monitor.py` | Process memory use | `MemoryMonitor` |
 
@@ -61,6 +61,7 @@ Workflows W1–W3 in [`docs/workflows.md`](workflows.md) trace it to `file:line`
 | Version written once | `src/lowerhouse/__init__.py`; `tests/test_release.py` |
 | A broken plugin stops the program instead of vanishing | `PluginFinder.find_spec` (`PluginImportError`); `tests/plugin/test_plugin_finder_errors.py` |
 | Workflow docs match the code | `tests/test_workflow_map.py` |
+| Every module imports from an installed copy (no `src.` imports) | `tests/test_imports.py` |
 
 ---
 
@@ -74,9 +75,11 @@ Workflows W1–W3 in [`docs/workflows.md`](workflows.md) trace it to `file:line`
 | `maths/test_graph.py` | 9 | graphs |
 | `maths/test_ellipse.py` | 8 | ellipse components, quadrants |
 | `collections/test_sets.py` | 5 | custom-hash and ordered sets |
+| `mixins/test_keyed.py` | 6 | one instance per key, separate caches, weak holding |
 | `mixins/test_copy.py` | 5 | copying |
 | `helpers/test_file_helpers.py` | 4 | find, class paths |
 | `plugin/test_plugin_finder_errors.py` | 4 | `PluginFinder` raising on broken plugins |
+| `test_imports.py` | 1 | every module imports from `src/` alone, as when installed |
 | `test_release.py` | 3 | version agrees across `__init__`, pyproject, README, CHANGELOG |
 | `helpers/test_cache_decorators.py` | 2 | attribute cache |
 | `plugin/test_plugin_finder.py` | 2 | `PluginFinder` imports plugin modules |

@@ -6,6 +6,12 @@ listed under Unreleased; releasing turns that into the next version, whose numbe
 
 ## Unreleased
 
+- Added: `KeyedCache` and the `Keyed` mixin (`lowerhouse.mixins.keyed`): one instance per key within an owner,
+  e.g. one node per position within one structure. Optionally holds instances by weak reference.
+- Fixed: `lowerhouse.mixins.extendable` (and so `lowerhouse.mixins.singleton`) imported `src.lowerhouse...` and
+  could not be imported from an installed lowerhouse; a new test imports every module the way an installed copy
+  does.
+
 ## 0.2.0 (2026-12-22)
 
 - Changed: `PluginFinder` raises `PluginImportError` (an `ImportError`) naming the plugin module and the cause when a
