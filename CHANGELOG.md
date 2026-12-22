@@ -6,6 +6,8 @@ listed under Unreleased; releasing turns that into the next version, whose numbe
 
 ## Unreleased
 
+## 0.3.0 (2026-12-22)
+
 - Added: `KeyedCache` and the `Keyed` mixin (`lowerhouse.mixins.keyed`): one instance per key within an owner,
   e.g. one node per position within one structure. Optionally holds instances by weak reference.
 - Fixed: `lowerhouse.mixins.extendable` (and so `lowerhouse.mixins.singleton`) imported `src.lowerhouse...` and

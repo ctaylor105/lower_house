@@ -3,7 +3,7 @@
 The owner's shared helper package: plugin containers and plugin discovery, file helpers, collections, mixins and
 small maths helpers, used by the owner's other projects (structures, moveright).
 
-**Version 0.2.0** (see [CHANGELOG.md](CHANGELOG.md)), in development.
+**Version 0.3.0** (see [CHANGELOG.md](CHANGELOG.md)), in development.
 
 ## Setup (development)
 
