@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+venv/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets / local config
+.env
+probe_output/
+
+# Runtime data
+/data/
+
+# IDE / OS
+.idea/
+.DS_Store
+
+# Reference material kept on the developer's machine only (API specs, real exports, bug reports with live data)
+/ref/
+/examples/
+/bug_reports/

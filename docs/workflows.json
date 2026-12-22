@@ -1,0 +1,182 @@
+[
+ {
+  "id": "W1",
+  "title": "Register a plugin",
+  "group": "Plugins",
+  "trigger": "`@register(ModelType, Container)` on a plugin class",
+  "summary": "Records the plugin class against each parent type in the container's table, and whether it is created with the looked-up object.",
+  "steps": [
+   {
+    "file": "plugin/plugin_container.py",
+    "line": 205,
+    "func": "register",
+    "note": "Entry point: the decorator factory",
+    "depth": 0,
+    "kind": "entry",
+    "branches": []
+   },
+   {
+    "file": "plugin/plugin_container.py",
+    "line": 215,
+    "func": "register._register",
+    "note": "Does the plugin have no __init__ of its own, or one taking only self?",
+    "depth": 1,
+    "kind": "decide",
+    "branches": [
+     [
+      "yes",
+      "obj_init = False: created with no arguments"
+     ],
+     [
+      "no",
+      "obj_init = True: created with the object (and any extra arguments)"
+     ]
+    ]
+   },
+   {
+    "file": "plugin/plugin_container.py",
+    "line": 224,
+    "func": "register._register",
+    "note": "_plugins[container][parent] = plugin",
+    "depth": 1,
+    "kind": "call",
+    "branches": []
+   }
+  ]
+ },
+ {
+  "id": "W2",
+  "title": "Look up a plugin",
+  "group": "Plugins",
+  "trigger": "`Container(obj, *args)`",
+  "summary": "Calling a container returns an instance of the plugin registered for the object's type, searching the container's parents and the object type's MRO.",
+  "steps": [
+   {
+    "file": "plugin/plugin_container.py",
+    "line": 47,
+    "func": "PluginContainer.__new__",
+    "note": "Entry point",
+    "depth": 0,
+    "kind": "entry",
+    "branches": []
+   },
+   {
+    "file": "plugin/plugin_container.py",
+    "line": 52,
+    "func": "PluginContainer.get_plugin",
+    "note": "For each container in its MRO, for each class in type(obj).__mro__: first registered plugin wins",
+    "depth": 1,
+    "kind": "call",
+    "branches": []
+   },
+   {
+    "file": "plugin/plugin_container.py",
+    "line": 59,
+    "func": "PluginContainer.get_plugin",
+    "note": "Is the plugin created with the object?",
+    "depth": 2,
+    "kind": "decide",
+    "branches": [
+     [
+      "yes",
+      "plugin_cls(obj, *args, **kwargs)"
+     ],
+     [
+      "no",
+      "plugin_cls()"
+     ]
+    ]
+   },
+   {
+    "file": "plugin/plugin_container.py",
+    "line": 62,
+    "func": "PluginContainer.get_plugin",
+    "note": "Nothing registered: None",
+    "depth": 1,
+    "kind": "call",
+    "branches": []
+   }
+  ]
+ },
+ {
+  "id": "W3",
+  "title": "Discover plugin modules",
+  "group": "Plugins",
+  "trigger": "`sys.meta_path.insert(0, PluginFinder(root, dirs))`, then any import under root",
+  "summary": "On each package import, imports every module in that package's plugin folders so their @register decorators run. A plugin that fails to import raises PluginImportError.",
+  "steps": [
+   {
+    "file": "plugin/plugin_container.py",
+    "line": 126,
+    "func": "PluginFinder.find_spec",
+    "note": "Entry point: called by the import system",
+    "depth": 0,
+    "kind": "entry",
+    "branches": []
+   },
+   {
+    "file": "plugin/plugin_container.py",
+    "line": 135,
+    "func": "PluginFinder.find_spec",
+    "note": "Folders in the imported package whose names contain a search_dirs entry",
+    "depth": 1,
+    "kind": "call",
+    "branches": []
+   },
+   {
+    "file": "plugin/plugin_container.py",
+    "line": 140,
+    "func": "PluginFinder.find_spec",
+    "note": "Has this folder been imported already (e.g. a nested import)?",
+    "depth": 1,
+    "kind": "decide",
+    "branches": [
+     [
+      "yes",
+      "stop scanning in this call"
+     ],
+     [
+      "no",
+      "record it and import its modules"
+     ]
+    ]
+   },
+   {
+    "file": "plugin/plugin_container.py",
+    "line": 164,
+    "func": "PluginFinder.find_spec",
+    "note": "Module name built from its path relative to root_dir; __init__.py skipped",
+    "depth": 2,
+    "kind": "call",
+    "branches": []
+   },
+   {
+    "file": "plugin/plugin_container.py",
+    "line": 174,
+    "func": "PluginFinder.find_spec",
+    "note": "Import failed because the module's own name (or a parent package) can't be found?",
+    "depth": 2,
+    "kind": "decide",
+    "branches": [
+     [
+      "yes",
+      "not importable from root_dir: warning, skipped"
+     ],
+     [
+      "no (any other error)",
+      "PluginImportError naming the plugin and the cause"
+     ]
+    ]
+   },
+   {
+    "file": "plugin/plugin_container.py",
+    "line": 186,
+    "func": "PluginFinder.find_spec",
+    "note": "Already imported: return its spec with ExistingModuleLoader so it isn't loaded twice",
+    "depth": 1,
+    "kind": "call",
+    "branches": []
+   }
+  ]
+ }
+]

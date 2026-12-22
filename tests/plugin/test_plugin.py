@@ -137,3 +137,20 @@ class TestPluginCache:
         plugin_cache.get_plugin()
         plugin = plugin_cache.get_plugin()
         assert isinstance(plugin, PluginA)
+
+
+class NoInitContainer(PluginContainer):
+    pass
+
+
+class NoInitObject:
+    pass
+
+
+@register(NoInitObject, NoInitContainer)
+class NoInitPlugin:
+    """No __init__ of its own: created without the object."""
+
+
+def test_plugin_without_init_is_created_without_the_object():
+    assert isinstance(NoInitContainer(NoInitObject()), NoInitPlugin)

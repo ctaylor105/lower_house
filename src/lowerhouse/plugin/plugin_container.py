@@ -15,6 +15,25 @@ logger = logging.getLogger(__name__)
 _plugins: dict[Type[PluginContainer], dict] = {}
 
 
+class PluginImportError(ImportError):
+    """A plugin module found by PluginFinder failed to import.
+
+    Raised rather than skipped, so a broken plugin stops the program at start-up with its name and cause, instead of
+    the features it registers quietly going missing.
+    """
+
+    def __init__(self, module: str, cause: BaseException):
+        self.module = module
+        self.cause = cause
+        super().__init__(f'Plugin module {module} failed to import: {type(cause).__name__}: {cause}', name=module)
+
+
+def _is_own_name(error: ModuleNotFoundError, full_name: str) -> bool:
+    """True if the module that couldn't be found is full_name itself or one of its parent packages."""
+    parts = full_name.split('.')
+    return error.name in {'.'.join(parts[:i]) for i in range(1, len(parts) + 1)}
+
+
 class PluginContainer:
     """
     Returns a given plugin based on the object type.
@@ -148,10 +167,16 @@ class PluginFinder(MetaPathFinder):
                     import_module(full_name, package)
                     logger.log(logging.DEBUG, f'{full_name} imported')
 
-                # Ignore not found errors triggered during automatic import
                 except ModuleNotFoundError as error:
-                    logger.log(logging.DEBUG, f'Plugin module {full_name} could not be imported')
-                    continue
+                    # The finder builds module names from file paths. If that name (or a package above it) can't
+                    # be found, the file isn't importable from root_dir: skip it, but say so. Anything else the
+                    # plugin imports being missing is a broken plugin and is raised.
+                    if _is_own_name(error, full_name):
+                        logger.warning(f'Plugin module {full_name} skipped: {error}')
+                        continue
+                    raise PluginImportError(full_name, error) from error
+                except Exception as error:
+                    raise PluginImportError(full_name, error) from error
 
         if name in sys.modules:
             # module has already been loaded during a previous import_module() call.
@@ -185,7 +210,9 @@ def register(parents: type | str | tuple[type | str, ...], container: Type[Plugi
     def _register(plugin):
         # Check if plugin.__init__ accepts any arguments
         arg_spec = inspect.getfullargspec(plugin.__init__)
-        if arg_spec.varargs is None and len(arg_spec.args) == 1:
+        # A class without its own __init__ inherits object.__init__, whose (self, *args, **kwargs) signature would
+        # otherwise read as "takes the object"; object() takes no arguments.
+        if plugin.__init__ is object.__init__ or (arg_spec.varargs is None and len(arg_spec.args) == 1):
             # Set flag if plugin is initialised without obj
             setattr(plugin, 'obj_init', False)
         else:
