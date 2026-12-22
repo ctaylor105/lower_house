@@ -1,6 +1,6 @@
 # lowerhouse: code review guide
 
-A map of the code as of version 0.1.2 plus Unreleased. It covers what each module does, how the plugin system
+A map of the code as of version 0.2.0. It covers what each module does, how the plugin system
 works, where each rule is enforced, the tests, and known limitations. Update it in the same change as the code.
 
 About 1,800 lines of library code in `src/lowerhouse/`, one test folder per package in `tests/`.

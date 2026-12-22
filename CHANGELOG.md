@@ -6,6 +6,8 @@ listed under Unreleased; releasing turns that into the next version, whose numbe
 
 ## Unreleased
 
+## 0.2.0 (2026-12-22)
+
 - Changed: `PluginFinder` raises `PluginImportError` (an `ImportError`) naming the plugin module and the cause when a
   plugin module fails to import, instead of silently skipping it. It still skips, with a warning, a file whose own
   module name can't be imported from the finder's root folder.
